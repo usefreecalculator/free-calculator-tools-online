@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Use our free calculator tools online for finance, math, home, and construction. Easy, fast, and accurate results for everyone.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://usefreecalculator.com/">
+    <title>Free Online Calculators for Your Projects</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section with Parallax */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            transform: translateZ(-1px) scale(2);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* Calculator Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--secondary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .category-card p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        /* Featured Calculator */
+        .featured-calculator {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 3rem 0;
+            box-shadow: var(--shadow);
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        .featured-calculator h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .featured-calculator a {
+            color: var(--secondary);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .featured-calculator a:hover {
+            text-decoration: underline;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(52, 152, 219, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 2rem;
+                transition: var(--transition);
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            nav ul li {
+                margin: 1rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">Free<span>Calculator</span></a>
+            <div class="mobile-menu">☰</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#finance">Finance</a></li>
+                    <li><a href="#math">Math</a></li>
+                    <li><a href="#home-construction">Home & Construction</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section with Parallax -->
+    <section class="hero" id="home">
+        <div class="parallax-bg"></div>
+        <div class="container hero-content">
+            <h1>Free Calculator Tools Online for Your Projects</h1>
+            <p>Your complete hub for finance, math, home, and construction calculators. Easy, fast, and accurate results for everyone.</p>
+            <a href="#categories" class="btn">Explore Calculators</a>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Use Our Calculators?</h2>
+            </div>
+            <p>Life is full of numbers. From planning a budget to building a deck, we often need to do some math. But not everyone is a math expert, and that is perfectly okay. This is where <a href="https://usefreecalculator.com/" style="color: var(--secondary); font-weight: bold;">free calculator tools online</a> become your best friend. They are simple, fast, and powerful helpers available to anyone with an internet connection.</p>
+            <p>Before the internet, people used physical calculators or pen and paper. Online tools have changed the game. Here's why they are so useful:</p>
+            
+            <div class="benefits-grid" style="margin-top: 2rem;">
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Save Time</h3>
+                    <p>Complex calculations that take minutes can be done in seconds.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">✅</div>
+                    <h3>Reduce Errors</h3>
+                    <p>Humans can make mistakes. A good calculator is programmed to be accurate.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📱</div>
+                    <h3>Convenient</h3>
+                    <p>Access them from your phone, tablet, or computer, anytime and anywhere.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💡</div>
+                    <h3>Help You Plan</h3>
+                    <p>Test different ideas and see the results instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Categories -->
+    <section id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Calculator Categories</h2>
+            </div>
+            <div class="categories">
+                <!-- Finance Calculators -->
+                <div class="category-card">
+                    <div class="category-icon">💰</div>
+                    <h3>Financial Calculators</h3>
+                    <p>Manage your money with our easy-to-use financial tools. Calculate loans, mortgages, savings, and budgets.</p>
+                    <a href="#finance" class="btn">Explore Finance</a>
+                </div>
+                
+                <!-- Math Calculators -->
+                <div class="category-card">
+                    <div class="category-icon">📐</div>
+                    <h3>Math Calculators</h3>
+                    <p>From basic arithmetic to complex equations, our math calculators help with homework and business needs.</p>
+                    <a href="#math" class="btn">Explore Math</a>
+                </div>
+                
+                <!-- Home & Construction Calculators -->
+                <div class="category-card">
+                    <div class="category-icon">🏠</div>
+                    <h3>Home & Construction</h3>
+                    <p>Plan your home projects with confidence. Calculate materials for painting, tiling, concrete, and more.</p>
+                    <a href="#home-construction" class="btn">Explore Home Tools</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Calculator -->
+    <section>
+        <div class="container">
+            <div class="featured-calculator">
+                <h3>Featured Calculator: Salt Box Roof Calculator</h3>
+                <p>Planning a roof project? Our specialized <a href="https://salt-box-roof-calculator.pages.dev/">salt box roof calculator</a> helps you determine the exact materials needed for your unique roof design. Get accurate measurements for shingles, underlayment, and more.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Finance Calculators Section -->
+    <section id="finance" style="background-color: var(--light);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Financial Calculators</h2>
+            </div>
+            <p>Managing money is a big part of life. Financial calculators take the stress out of planning. Whether you're buying a home, saving for retirement, or creating a budget, our tools help you make informed decisions.</p>
+            
+            <div class="categories" style="margin-top: 2rem;">
+                <div class="category-card">
+                    <h3>Loan Calculator</h3>
+                    <p>Thinking of buying a car or a house? A loan calculator is essential. You just enter the loan amount, the interest rate, and the loan term. It will instantly tell you what your monthly payment will be.</p>
+                </div>
+                <div class="category-card">
+                    <h3>Mortgage Calculator</h3>
+                    <p>This is a special type of loan calculator for homes. It not only shows your monthly payment but can also show how much you will pay in property taxes and home insurance.</p>
+                </div>
+                <div class="category-card">
+                    <h3>Savings Calculator</h3>
+                    <p>This tool helps you plan for your dreams. Want to save for a vacation, a new car, or retirement? Enter your starting amount, how much you will add each month, and the interest rate you expect.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Math Calculators Section -->
+    <section id="math">
+        <div class="container">
+            <div class="section-title">
+                <h2>Math Calculators</h2>
+            </div>
+            <p>These are the classic calculators, but with modern power. Whether you're a student, teacher, or professional, our math tools make complex calculations simple.</p>
+            
+            <div class="categories" style="margin-top: 2rem;">
+                <div class="category-card">
+                    <h3>Basic Calculator</h3>
+                    <p>This is the simple calculator you know, but on your screen. It<a href="https://docs.google.com/spreadsheets/d/15jfz39POxXOZ_7zNRF1e3stonJpk0_XgAvaugqaZtvE/edit?gid=0#gid=0">'</a>s perfect for quick addition, subtraction, multiplication, and division.</p>
+                </div>
+                <div class="category-card">
+                    <h3>Scientific Calculator</h3>
+                    <p>Need to do more advanced math for school or work? A scientific calculator online can handle things like exponents, logarithms, and trigonometry.</p>
+                </div>
+                <div class="category-card">
+                    <h3>Percentage Calculator</h3>
+                    <p>This is a very common need. "What is 15% of $200?" or "A $50 shirt is on sale for $35. What is the discount percentage?" This tool gives you the answer quickly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home & Construction Calculators Section -->
+    <section id="home-construction" style="background-color: var(--light);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Home & Construction Calculators</h2>
+            </div>
+            <p>Planning a home project? These calculators ensure you buy the right amount of materials and stay on budget. From painting to roofing, we have the tools you need.</p>
+            
+            <div class="categories" style="margin-top: 2rem;">
+                <div class="category-card">
+                    <h3>Paint Calculator</h3>
+                    <p>How much paint do you need for your living room? Enter the dimensions of your walls<a href="https://docs.google.com/spreadsheets/d/1hjQKOJTytgn6TDygceCDaTV4a1cXQgM5ST2jMV5t7HM/edit?gid=0#gid=0">,</a> and the calculator will tell you how many gallons to buy.</p>
+                </div>
+                <div class="category-card">
+                    <h3>Tile Calculator</h3>
+                    <p>Tiling a floor or a bathroom wall? This tool calculates the number of tiles you need based on the area's length and width.</p>
+                </div>
+                <div class="category-card">
+                    <h3>Concrete Calculator</h3>
+                    <p>For building a patio, sidewalk, or small slab, you need to know how much concrete to order. You just enter the length, width, and depth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Free Calculator Tools</h3>
+                    <p>Your complete hub for finance, math, home, and construction calculators. Easy, fast, and accurate results for everyone.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#finance">Finance Calculators</a></li>
+                        <li><a href="#math">Math Calculators</a></li>
+                        <li><a href="#home-construction">Home & Construction</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Calculators</h3>
+                    <ul>
+                        <li><a href="#loan">Loan Calculator</a></li>
+                        <li><a href="#mortgage">Mortgage Calculator</a></li>
+                        <li><a href="#paint">Paint Calculator</a></li>
+                        <li><a href="#">Salt Box Roof Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 FreeCalculator.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.parallax-bg');
+            parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('nav ul').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
